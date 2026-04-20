@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Singh — Senior Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --teal-dim: rgba(13,148,136,0.12);
+      --teal-glow: rgba(13,148,136,0.25);
+      --bg: #080d0d;
+      --bg2: #0e1515;
+      --bg3: #131e1e;
+      --border: rgba(13,148,136,0.2);
+      --text: #e2f0ee;
+      --muted: #6b9e99;
+      --mono: 'DM Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* Grid lines */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(8,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--teal);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal-light); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .line2 {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--teal);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 2rem 0 3rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #080d0d;
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+    }
+    .btn-outline:hover { background: var(--teal-dim); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* Floating terminal badge */
+    .terminal-badge {
+      position: absolute;
+      right: 4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      width: 320px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      box-shadow: 0 0 60px var(--teal-glow);
+    }
+
+    .terminal-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+    .terminal-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .d1 { background: #ff5f57; }
+    .d2 { background: #ffbd2e; }
+    .d3 { background: #28c840; }
+
+    .terminal-line { margin-bottom: 0.4rem; }
+    .t-green { color: #28c840; }
+    .t-teal { color: var(--teal-light); }
+    .t-white { color: var(--text); }
+    .t-comment { color: #3d6560; }
+    .cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--teal);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--teal);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .skill-card {
+      background: var(--bg2);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+    .skill-card:hover { background: var(--bg3); }
+
+    .skill-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--teal-dim);
+      color: var(--teal-light);
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-meta {
+      padding-top: 0.25rem;
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-company {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-loc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .exp-role {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .exp-project {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      margin: 1.2rem 0 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .exp-bullets { list-style: none; padding: 0; }
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: 0.75rem;
+      top: 0.35rem;
+    }
+    .exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+    .project-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .project-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--teal);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* CONTACT */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .contact-item:hover { border-color: var(--teal); background: var(--bg3); }
+
+    .contact-icon {
+      font-size: 1.2rem;
+      width: 2.5rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-detail-val {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .contact-cta {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3rem;
+    }
+
+    .contact-cta h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-cta p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .terminal-badge { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AS.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:as2315669@gmail.com" class="btn btn-primary">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Available for new opportunities</div>
+  <h1>
+    Abhishek<br>
+    <span class="line2">Singh</span>
+  </h1>
+  <p class="hero-sub">
+    Senior Backend Engineer crafting high-throughput distributed systems — Node.js, NestJS, Kafka, microservices. 7+ years shipping real products across fintech, real estate &amp; social platforms.
+  </p>
+  <div class="hero-cta">
+    <a href="#experience" class="btn btn-primary">View Experience</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div>
+      <div class="stat-num">80k+</div>
+      <div class="stat-label">Events/day handled</div>
+    </div>
+    <div>
+      <div class="stat-num">50k+</div>
+      <div class="stat-label">Users served</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Industry domains</div>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="terminal-badge">
+    <div class="terminal-bar">
+      <div class="terminal-dot d1"></div>
+      <div class="terminal-dot d2"></div>
+      <div class="terminal-dot d3"></div>
+    </div>
+    <div class="terminal-line t-comment"># abhishek@backend:~$</div>
+    <div class="terminal-line"><span class="t-green">const</span> <span class="t-teal">engineer</span> = {</div>
+    <div class="terminal-line">&nbsp;&nbsp;name: <span class="t-white">'Abhishek Singh'</span>,</div>
+    <div class="terminal-line">&nbsp;&nbsp;role: <span class="t-white">'Senior Backend Eng'</span>,</div>
+    <div class="terminal-line">&nbsp;&nbsp;stack: [<span class="t-white">'Node', 'NestJS',</span></div>
+    <div class="terminal-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-white">'Kafka', 'Redis'</span>],</div>
+    <div class="terminal-line">&nbsp;&nbsp;yearsExp: <span class="t-teal">7</span>,</div>
+    <div class="terminal-line">&nbsp;&nbsp;openToWork: <span class="t-teal">true</span></div>
+    <div class="terminal-line">};</div>
+    <div class="terminal-line t-comment" style="margin-top:0.5rem"># ready to ship 🚀 <span class="cursor"></span></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid fade-up">
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Backend</div>
+      <div class="skill-tags">
+        <span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">Express.js</span><span class="tag">Hapi.js</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Databases</div>
+      <div class="skill-tags">
+        <span class="tag">MongoDB</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📨</div>
+      <div class="skill-name">Messaging & Queues</div>
+      <div class="skill-tags">
+        <span class="tag">Apache Kafka</span><span class="tag">BullMQ</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud & DevOps</div>
+      <div class="skill-tags">
+        <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Docker</span><span class="tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-name">Architecture</div>
+      <div class="skill-tags">
+        <span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span><span class="tag">gRPC</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Frontend</div>
+      <div class="skill-tags">
+        <span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">HTML5</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-name">Testing</div>
+      <div class="skill-tags">
+        <span class="tag">Jest</span><span class="tag">Unit Testing</span><span class="tag">Integration Testing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔗</div>
+      <div class="skill-name">Integrations</div>
+      <div class="skill-tags">
+        <span class="tag">Stripe</span><span class="tag">Checkout.com</span><span class="tag">Tilia</span><span class="tag">Sumsub KYC</span><span class="tag">WebEngage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-date">Sep 2023 – Present</div>
+        <div class="exp-company">Appinventiv</div>
+        <div class="exp-loc">Noida, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Senior Software Engineer</div>
+        <div class="exp-project">▸ Avatus — Avatar Social Network</div>
+        <ul class="exp-bullets">
+          <li>Architected RESTful backend services using <strong>Node.js</strong> for user interactions, post sharing, and event creation.</li>
+          <li>Designed <strong>Apache Kafka</strong>-based event architecture across <strong>6+ microservices</strong>, cutting latency by <strong>~35%</strong>, handling <strong>80k+ events/day</strong>.</li>
+          <li>Built subscription model with <strong>Tilia</strong> payment gateway + webhook processing.</li>
+          <li>Implemented <strong>BullMQ</strong> background jobs for subscription expiry and notification workflows.</li>
+          <li>Integrated blockchain services for digital asset management.</li>
+        </ul>
+        <div class="exp-project">▸ Slice — UAE Real Estate Investment</div>
+        <ul class="exp-bullets">
+          <li>Led a team of <strong>6 backend engineers</strong> to deliver a complex real estate investment platform.</li>
+          <li>Automated wallet statements for <strong>5,000+ investors</strong> using <strong>Puppeteer</strong>, reducing manual effort by <strong>~90%</strong>.</li>
+          <li>Integrated <strong>Checkout.com</strong> gateway and <strong>Sumsub KYC</strong> module with webhook automation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-date">Apr 2021 – Sep 2023</div>
+        <div class="exp-company">GlobalLogic India</div>
+        <div class="exp-loc">Noida, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-project">▸ MetLife — Financial Wellness App</div>
+        <ul class="exp-bullets">
+          <li>Built backend services with <strong>NestJS</strong> microservices serving <strong>50k+ users</strong>.</li>
+          <li>Optimized <strong>MongoDB</strong> schemas improving query response time by <strong>~30%</strong> via indexing &amp; normalization.</li>
+          <li>Wrote <strong>Jest</strong> unit &amp; integration tests — maintained <strong>80%+ code coverage</strong>.</li>
+          <li>Deployed and managed services on <strong>Microsoft Azure</strong>.</li>
+        </ul>
+        <div class="exp-project">▸ Walgreens — Pharmacy Platform</div>
+        <ul class="exp-bullets">
+          <li>Developed backend APIs for one of the US's largest pharmacy chains using <strong>Node.js &amp; MongoDB</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-date">Jan 2019 – Apr 2021</div>
+        <div class="exp-company">iBoss Tech Solution</div>
+        <div class="exp-loc">Noida, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-project">▸ Safeguard Products — US Insurance Platform</div>
+        <ul class="exp-bullets">
+          <li>Developed RESTful web services enabling customers to purchase insurance &amp; file claims via dealer portals.</li>
+          <li>Owned post-release production support, resolving <strong>95%+</strong> of critical incidents within SLA.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Notable work</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card fade-up">
+      <div class="project-num">01</div>
+      <div class="project-name">Avatus</div>
+      <div class="project-domain">Social Networking · Avatar Platform</div>
+      <div class="project-desc">Avatar-based social networking platform with 3D identity, event creation, subscriptions and blockchain-backed digital assets. Built for scale with event-driven microservices.</div>
+      <div class="project-stack">
+        <span class="tag">Node.js</span><span class="tag">Kafka</span><span class="tag">BullMQ</span><span class="tag">Redis</span><span class="tag">Tilia</span><span class="tag">Blockchain</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-num">02</div>
+      <div class="project-name">Slice</div>
+      <div class="project-domain">Fintech · UAE Real Estate Investment</div>
+      <div class="project-desc">Fractional real estate investment platform for UAE-based investors with KYC onboarding, payment processing, automated PDF wallet statements and campaign notifications.</div>
+      <div class="project-stack">
+        <span class="tag">NestJS</span><span class="tag">Checkout.com</span><span class="tag">Sumsub</span><span class="tag">Puppeteer</span><span class="tag">WebEngage</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-num">03</div>
+      <div class="project-name">MetLife</div>
+      <div class="project-domain">Fintech · Financial Wellness</div>
+      <div class="project-desc">Financial wellness mobile app backend serving 50k+ users with optimized MongoDB schemas, Azure deployment and 80%+ Jest test coverage across all critical APIs.</div>
+      <div class="project-stack">
+        <span class="tag">NestJS</span><span class="tag">MongoDB</span><span class="tag">Azure</span><span class="tag">Jest</span><span class="tag">Express.js</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-num">04</div>
+      <div class="project-name">Walgreens</div>
+      <div class="project-domain">Healthcare · Pharmacy Platform</div>
+      <div class="project-desc">Backend API development for one of the largest US pharmacy chains — customer-facing features, RESTful endpoints and high-availability service delivery.</div>
+      <div class="project-stack">
+        <span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-num">05</div>
+      <div class="project-name">Safeguard Products</div>
+      <div class="project-domain">Insurance · US Vehicle Platform</div>
+      <div class="project-desc">Vehicle insurance platform for US dealers enabling end-to-end policy purchases and claims filing, with robust production support maintaining 95%+ SLA compliance.</div>
+      <div class="project-stack">
+        <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's connect</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <a href="mailto:as2315669@gmail.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-val">as2315669@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+918423331411" class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-val">+91 8423331411</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/abhishek-singh" target="_blank" class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-detail-label">LinkedIn</div>
+          <div class="contact-detail-val">linkedin.com/in/abhishek-singh</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-detail-label">Location</div>
+          <div class="contact-detail-val">Greater Noida, UP, India</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-cta">
+      <h3>Open to new<br>opportunities</h3>
+      <p>I'm currently looking for Senior Backend Engineer or Lead roles in product companies — fintech, platform engineering, or high-scale systems. Let's talk.</p>
+      <a href="mailto:as2315669@gmail.com" class="btn btn-primary">Send me a message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Abhishek Singh. Built with HTML, CSS & JS.</p>
+  <p>Greater Noida, India · Senior Backend Engineer</p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
